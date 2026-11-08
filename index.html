@@ -808,21 +808,7 @@
         <section id="percentage-calculator" class="tool-card">
             <h2>Percentage Calculator</h2>
             <p class="tool-description">Percentage Calculator: "FlexTools Pro's Percentage Calculator instantly solves percentage increases, decreases, and comparisons for free."</p>
-            <div class="input-group">
-                <label>Calculation Type</label>
-                <select id="percentType">
-                    <option value="basic">What is X% of Y?</option>
-                    <option value="findPercent">X is what % of Y?</option>
-                    <option value="increase">Increase Y by X%</option>
-                    <option value="decrease">Decrease Y by X%</option>
-                </select>
-            </div>
-            <div class="converter-grid">
-                <div class="input-group"><label>Value X</label><input type="number" id="percentX" placeholder="0"></div>
-                <div class="input-group"><label>Value Y</label><input type="number" id="percentY" placeholder="0"></div>
-            </div>
-            <button class="btn-action" onclick="calculatePercentage()">Calculate</button>
-            <div id="percentResult" class="result-box"></div>
+            <div id="percentCalc"></div>
             <div data-mndbanid="545c191e-6a97-455a-a696-54b09a225a71"></div>
             <div class="ft-seo-content">
                 <h2>Free Online Percentage Calculator — Quick & Accurate</h2>
@@ -840,19 +826,28 @@
             <h2>BMI Calculator</h2>
             <p class="tool-description">BMI Calculator: "FlexTools Pro's BMI Calculator instantly calculates your Body Mass Index and health category for free."</p>
             <div class="converter-grid">
-                <div class="input-group"><label>Weight (kg)</label><input type="number" id="bmiWeight" placeholder="70"></div>
-                <div class="input-group"><label>Height (cm)</label><input type="number" id="bmiHeight" placeholder="170"></div>
+                <div class="input-group">
+                    <label for="bmiUnit">Units</label>
+                    <select id="bmiUnit">
+                        <option value="metric">Metric (kg, cm)</option>
+                        <option value="imperial">Imperial (lb, in)</option>
+                    </select>
+                </div>
+                <div class="input-group"><label for="bmiWeight" id="bmiWeightLabel">Weight (kg)</label><input type="number" id="bmiWeight" placeholder="70" min="0" step="any" inputmode="decimal"></div>
+                <div class="input-group"><label for="bmiHeight" id="bmiHeightLabel">Height (cm)</label><input type="number" id="bmiHeight" placeholder="170" min="0" step="any" inputmode="decimal"></div>
             </div>
             <button class="btn-action" onclick="calculateBMI()">Calculate BMI</button>
             <div id="bmiResult" class="result-box"></div>
             <div data-mndbanid="545c191e-6a97-455a-a696-54b09a225a71"></div>
             <div class="ft-seo-content">
                 <h2>Free Online BMI Calculator — Check Your Body Mass Index</h2>
-                <p>Calculate your BMI instantly using your weight and height. Get your BMI category (underweight, healthy, overweight, or obese) in seconds — all calculated privately in your browser.</p>
+                <p>Calculate your BMI instantly using your weight and height, in metric (kg, cm) or imperial (lb, in). Get your BMI category, your healthy weight range and how far you are from it in seconds — all calculated privately in your browser.</p>
                 <h3>Frequently Asked Questions</h3>
                 <div class="faq-seo">
                     <div><strong>What is a healthy BMI?</strong><span>A BMI between 18.5 and 24.9 is generally considered healthy for most adults.</span></div>
                     <div><strong>Is my health data stored?</strong><span>No. All calculations are done locally in your browser and are never saved or transmitted anywhere.</span></div>
+                    <div><strong>Can I use pounds and inches?</strong><span>Yes. Choose Imperial in the Units box and enter your weight in pounds and your height in inches.</span></div>
+                    <div><strong>Is BMI accurate for everyone?</strong><span>No. BMI ignores muscle, age and body fat, and is not suitable for children, pregnancy or athletes. Ask a doctor for personal advice.</span></div>
                 </div>
             </div>
         </section>
