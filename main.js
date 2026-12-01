@@ -763,52 +763,180 @@ function calculateVAT() {
 /* ============================================
    PERCENTAGE CALCULATOR
    ============================================ */
-function calculatePercentage() {
-    const type      = document.getElementById('percentType').value;
-    const x         = parseFloat(document.getElementById('percentX').value);
-    const y         = parseFloat(document.getElementById('percentY').value);
-    const resultBox = document.getElementById('percentResult');
+const PERCENT_STEPS = [1, 2.5, 5, 7.5, 10, 15, 20, 25, 30, 40, 50];
+// Each entry is "CODE|symbol|Name". Symbols ending in a space are just the code.
+const CURRENCIES = `AFN|؋|Afghan Afghani;ALL|ALL |Albanian Lek;DZD|DZD |Algerian Dinar;AOA|Kz|Angolan Kwanza;ARS|AR$|Argentine Peso;AMD|֏|Armenian Dram;AUD|A$|Australian Dollar;AZN|₼|Azerbaijani Manat;BSD|B$|Bahamian Dollar;BHD|BHD |Bahraini Dinar;BDT|৳|Bangladeshi Taka;BBD|Bds$|Barbadian Dollar;BYN|Br|Belarusian Ruble;BZD|BZ$|Belize Dollar;BMD|BD$|Bermudian Dollar;BTN|Nu.|Bhutanese Ngultrum;BOB|Bs.|Bolivian Boliviano;BAM|KM|Bosnia-Herzegovina Convertible Mark;BWP|P|Botswana Pula;BRL|R$|Brazilian Real;GBP|£|British Pound;BND|B$|Brunei Dollar;BGN|лв|Bulgarian Lev;BIF|FBu|Burundian Franc;KHR|៛|Cambodian Riel;CAD|C$|Canadian Dollar;CVE|CVE |Cape Verdean Escudo;KYD|CI$|Cayman Islands Dollar;XAF|FCFA |Central African CFA Franc;CLP|CL$|Chilean Peso;CNY|CN¥|Chinese Yuan;COP|COL$|Colombian Peso;KMF|CF|Comorian Franc;CDF|FC|Congolese Franc;CRC|₡|Costa Rican Colón;CUP|CUP |Cuban Peso;CZK|Kč|Czech Koruna;DKK|DKK |Danish Krone;DJF|Fdj|Djiboutian Franc;DOP|RD$|Dominican Peso;XCD|EC$|East Caribbean Dollar;EGP|E£|Egyptian Pound;ERN|Nfk|Eritrean Nakfa;ETB|ETB |Ethiopian Birr;EUR|€|Euro;FJD|FJ$|Fijian Dollar;GMD|D|Gambian Dalasi;GEL|₾|Georgian Lari;GHS|₵|Ghanaian Cedi;GTQ|Q|Guatemalan Quetzal;GNF|FG|Guinean Franc;GYD|G$|Guyanese Dollar;HTG|G|Haitian Gourde;HNL|L|Honduran Lempira;HKD|HK$|Hong Kong Dollar;HUF|Ft|Hungarian Forint;ISK|ISK |Icelandic Króna;INR|₹|Indian Rupee;IDR|Rp|Indonesian Rupiah;IRR|IRR |Iranian Rial;IQD|IQD |Iraqi Dinar;ILS|₪|Israeli New Shekel;JMD|J$|Jamaican Dollar;JPY|¥|Japanese Yen;JOD|JOD |Jordanian Dinar;KZT|₸|Kazakhstani Tenge;KES|KSh|Kenyan Shilling;KWD|KWD |Kuwaiti Dinar;KGS|KGS |Kyrgyzstani Som;LAK|₭|Lao Kip;LBP|L£|Lebanese Pound;LSL|M|Lesotho Loti;LRD|L$|Liberian Dollar;LYD|LYD |Libyan Dinar;MOP|MOP$|Macanese Pataca;MGA|Ar|Malagasy Ariary;MWK|MK|Malawian Kwacha;MYR|RM|Malaysian Ringgit;MVR|Rf|Maldivian Rufiyaa;MRU|UM|Mauritanian Ouguiya;MUR|₨|Mauritian Rupee;MXN|MX$|Mexican Peso;MDL|MDL |Moldovan Leu;MNT|₮|Mongolian Tögrög;MAD|MAD |Moroccan Dirham;MZN|MT|Mozambican Metical;MMK|K|Myanmar Kyat;NAD|N$|Namibian Dollar;NPR|NPR |Nepalese Rupee;NZD|NZ$|New Zealand Dollar;NIO|C$|Nicaraguan Córdoba;NGN|₦|Nigerian Naira;MKD|ден|North Macedonian Denar;NOK|NOK |Norwegian Krone;OMR|OMR |Omani Rial;PKR|₨|Pakistani Rupee;PAB|B/.|Panamanian Balboa;PGK|K|Papua New Guinean Kina;PYG|₲|Paraguayan Guaraní;PEN|S/|Peruvian Sol;PHP|₱|Philippine Peso;PLN|zł|Polish Złoty;QAR|QAR |Qatari Riyal;RON|lei|Romanian Leu;RUB|₽|Russian Ruble;RWF|RF|Rwandan Franc;WST|WS$|Samoan Tālā;SAR|SAR |Saudi Riyal;RSD|din.|Serbian Dinar;SCR|SCR |Seychellois Rupee;SLE|Le|Sierra Leonean Leone;SGD|S$|Singapore Dollar;SBD|SI$|Solomon Islands Dollar;SOS|Sh|Somali Shilling;ZAR|R|South African Rand;KRW|₩|South Korean Won;SSP|SSP |South Sudanese Pound;LKR|Rs|Sri Lankan Rupee;SDG|SDG |Sudanese Pound;SRD|Sr$|Surinamese Dollar;SZL|E|Swazi Lilangeni;SEK|SEK |Swedish Krona;CHF|CHF |Swiss Franc;SYP|SYP |Syrian Pound;TWD|NT$|Taiwan Dollar;TJS|SM|Tajikistani Somoni;TZS|TSh|Tanzanian Shilling;THB|฿|Thai Baht;TOP|T$|Tongan Paʻanga;TTD|TT$|Trinidad and Tobago Dollar;TND|TND |Tunisian Dinar;TRY|₺|Turkish Lira;TMT|TMT |Turkmenistani Manat;UGX|USh|Ugandan Shilling;UAH|₴|Ukrainian Hryvnia;AED|AED |United Arab Emirates Dirham;USD|$|US Dollar;UYU|$U|Uruguayan Peso;UZS|UZS |Uzbekistani Soʻm;VUV|VT|Vanuatu Vatu;VES|Bs.S|Venezuelan Bolívar;VND|₫|Vietnamese Dong;XOF|CFA |West African CFA Franc;YER|YER |Yemeni Rial;ZMW|ZK|Zambian Kwacha;ZWG|ZiG|Zimbabwe Gold`
+    .split(';')
+    .map(s => s.split('|'))                          // [code, symbol, name]
+    .sort((a, b) => a[2].localeCompare(b[2]));       // A to Z by name, so no country comes first
 
-    if (isNaN(x) || isNaN(y)) { resultBox.innerHTML = 'Please enter valid numbers.'; return; }
+function initPercent() {
+    const root = document.getElementById('percentCalc');
+    if (!root) return;
 
-    const fmt = n => n.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    root.innerHTML = `
+      <style>
+        #percentCalc label{display:block;margin:10px 0 4px;font-size:.9rem}
+        #percentCalc input,#percentCalc select{display:block;width:100%;padding:10px;margin-top:4px;font:inherit;box-sizing:border-box}
+        #percentCalc button{margin-top:14px;width:100%;padding:12px;font:inherit;cursor:pointer}
+        #percentResult{margin-top:14px}
+        .pc-row{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px solid rgba(128,128,128,.25);font-size:.9rem}
+      </style>
+            <label>Currency
+        <select id="percentCurrency">
+          <option value="" selected disabled>Choose your currency</option>
+          ${CURRENCIES.map(([code, , name]) => `<option value="${code}">${name} (${code})</option>`).join('')}
+        </select>
+      </label>
+      <label>Price of what you are buying (car, house, land, goods)
+        <input id="percentPrice" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 25000000">
+      </label>
+      <label>An amount you are asked to pay (optional, e.g. deposit or agent fee)
+        <input id="percentAmount" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 2500000">
+      </label>
+      <button type="button" id="percentBtn">Show percentages</button>
+      <div id="percentResult"></div>`;
 
-    const ops = {
-        basic:       [(x / 100) * y,          `${x}% of ${y} =`,         false],
-        findPercent: [(x / y) * 100,           `${x} is this % of ${y}:`, true],
-        increase:    [y + (y * (x / 100)),     `${y} increased by ${x}% =`, false],
-        decrease:    [y - (y * (x / 100)),     `${y} decreased by ${x}% =`, false]
-    };
-
-    const [result, label, isPercent] = ops[type];
-    resultBox.innerHTML = `<small>${label}</small>${fmt(result)}${isPercent ? '%' : ''}`;
-    resultBox.classList.add('has-result');
+    document.getElementById('percentBtn').addEventListener('click', calculatePercentage);
+    document.getElementById('percentCurrency').addEventListener('change', () => {
+        if (document.getElementById('percentResult').innerHTML) calculatePercentage();
+    });
+    root.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT') calculatePercentage(); });
 }
+
+function calculatePercentage() {
+    const box    = document.getElementById('percentResult');
+    const fail   = msg => { box.innerHTML = msg; box.classList.remove('has-result'); };
+    const code   = document.getElementById('percentCurrency').value;
+    if (!code) return fail('Please choose your currency first.');
+    const cur    = CURRENCIES.find(c => c[0] === code)[1];   // the symbol for that currency
+    const price  = parseFloat(document.getElementById('percentPrice').value);
+    const amtRaw = document.getElementById('percentAmount').value;
+    const amount = parseFloat(amtRaw);
+    const money  = n => cur + n.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+    if (isNaN(price) || price <= 0) return fail('Please enter the price of what you are buying.');
+    if (amtRaw !== '' && (isNaN(amount) || amount < 0)) return fail('The amount must be a positive number.');
+
+    let html = '';
+
+    // 1. If they entered an amount, tell them what % of the price it is.
+    if (amtRaw !== '') {
+        const p = amount / price * 100;
+        html += `<small>${money(amount)} is this much of the ${money(price)} price:</small>` +
+                `${p.toLocaleString(undefined, { maximumFractionDigits: 2 })}%` +
+                (p > 100 ? `<div style="font-size:.85rem;margin-top:6px;font-weight:700;">That is more than the full price.</div>` : '') +
+                `<div style="font-size:.85rem;margin:6px 0 14px;">Remaining after that amount: <b>${money(Math.max(0, price - amount))}</b></div>`;
+    }
+
+    // 2. Always show the common percentages of the price, in money.
+    html += `<small>Common percentages of ${money(price)}</small>` +
+        PERCENT_STEPS.map(p =>
+            `<div class="pc-row"><span>${p}%</span><b>${money(price * p / 100)}</b></div>`).join('');
+
+    box.innerHTML = html;
+    box.classList.add('has-result');
+}
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initPercent);
+else initPercent();
 
 /* ============================================
    BMI CALCULATOR
    ============================================ */
+// Detailed WHO categories: [upper limit, name, color]
+// WHO BMI categories: [upper limit, name, color]
+const BMI_CATEGORIES = [
+    [16,       'Severe thinness',   '#f59e0b'],
+    [17,       'Moderate thinness', '#f59e0b'],
+    [18.5,     'Mild thinness',     '#f59e0b'],
+    [25,       'Healthy weight',    '#22c55e'],
+    [30,       'Overweight',        '#f97316'],
+    [35,       'Obese Class I',     '#ef4444'],
+    [40,       'Obese Class II',    '#ef4444'],
+    [Infinity, 'Obese Class III',   '#dc2626']
+];
+
+const LB_PER_KG = 0.45359237;   // 1 lb = 0.45359237 kg
+
+// Shows an error message in a result box
+function showResultError(box, message) {
+    box.innerHTML = message;
+    box.classList.remove('has-result');
+}
+
 function calculateBMI() {
-    const weight    = parseFloat(document.getElementById('bmiWeight').value);
-    const heightCm  = parseFloat(document.getElementById('bmiHeight').value);
     const resultBox = document.getElementById('bmiResult');
+    const imperial  = document.getElementById('bmiUnit').value === 'imperial'; // imperial = pounds and inches
+    const weightIn  = parseFloat(document.getElementById('bmiWeight').value);
+    const heightIn  = parseFloat(document.getElementById('bmiHeight').value);
 
-    if (isNaN(weight) || isNaN(heightCm) || heightCm <= 0) {
-        resultBox.innerHTML = 'Please enter valid weight and height.'; return;
-    }
+    if (isNaN(weightIn) || isNaN(heightIn)) return showResultError(resultBox, 'Please enter your weight and height.');
 
-    const bmi = weight / Math.pow(heightCm / 100, 2);
-    const categories = [
-        [18.5, 'Underweight',    '#f59e0b'],
-        [25,   'Healthy Weight', '#22c55e'],
-        [30,   'Overweight',     '#f97316'],
-        [Infinity, 'Obese',      '#ef4444']
-    ];
-    const [, category, color] = categories.find(([limit]) => bmi < limit);
+    // Convert everything to kg and cm for the maths
+    const kg = imperial ? weightIn * LB_PER_KG : weightIn;
+    const cm = imperial ? heightIn * 2.54 : heightIn;
+    if (kg < 10 || kg > 500) return showResultError(resultBox, `Weight looks wrong. Enter ${imperial ? '22 to 1100 lb' : '10 to 500 kg'}.`);
+    if (cm < 50 || cm > 272) return showResultError(resultBox, `Height looks wrong. Enter ${imperial ? '20 to 107 inches' : '50 to 272 cm'}.`);
 
-    resultBox.innerHTML = `<small>Your BMI</small>${bmi.toFixed(1)}<div style="font-size:0.85rem;color:${color};margin-top:8px;font-weight:700;">Category: ${category}</div>`;
+    const m   = cm / 100;
+    const bmi = kg / (m * m);
+    const [, category, color] = BMI_CATEGORIES.find(([limit]) => bmi < limit);
+
+    // Healthy weight range for this height (BMI 18.5 to 24.9), shown in the user's unit
+    const toUser = k => imperial ? k / LB_PER_KG : k;
+    const unit   = imperial ? 'lb' : 'kg';
+    const lowKg  = 18.5 * m * m;
+    const highKg = 24.9 * m * m;
+
+    let advice;
+    if (bmi < 18.5)     advice = `To reach the healthy range you would need to gain about ${toUser(lowKg - kg).toFixed(1)} ${unit}.`;
+    else if (bmi >= 25) advice = `To reach the healthy range you would need to lose about ${toUser(kg - highKg).toFixed(1)} ${unit}.`;
+    else                advice = 'You are within the healthy range.';
+
+    // Scale bar from BMI 15 to 40, with a marker at your result
+    const pos = Math.min(100, Math.max(0, ((bmi - 15) / 25) * 100));
+    const bar =
+        `<div style="position:relative;height:10px;border-radius:5px;margin:14px 0 4px;` +
+        `background:linear-gradient(to right,#f59e0b 0 14%,#22c55e 14% 40%,#f97316 40% 60%,#ef4444 60% 100%);">` +
+        `<div style="position:absolute;left:${pos}%;top:-4px;width:4px;height:18px;border-radius:2px;` +
+        `background:currentColor;transform:translateX(-50%);"></div></div>` +
+        `<div style="display:flex;justify-content:space-between;font-size:0.7rem;opacity:.7;">` +
+        `<span>15</span><span>18.5</span><span>25</span><span>30</span><span>40</span></div>`;
+
+    resultBox.innerHTML =
+        `<small>Your BMI</small>${bmi.toFixed(1)}` +
+        `<div style="font-size:0.85rem;color:${color};margin-top:8px;font-weight:700;">Category: ${category}</div>` +
+        bar +
+        `<div style="font-size:0.85rem;margin-top:10px;">Healthy weight for your height: ` +
+        `<b>${toUser(lowKg).toFixed(1)} to ${toUser(highKg).toFixed(1)} ${unit}</b></div>` +
+        `<div style="font-size:0.85rem;margin-top:4px;">${advice}</div>` +
+        `<div style="font-size:0.75rem;margin-top:10px;opacity:.7;">BMI is a screening guide, not a diagnosis. ` +
+        `It ignores muscle, age and body fat, and is not accurate for children, pregnancy or athletes. ` +
+        `Ask a doctor for personal advice.</div>`;
     resultBox.classList.add('has-result');
 }
+
+// Switches the labels and example numbers when the unit changes
+function initBMI() {
+    const unitEl = document.getElementById('bmiUnit');
+    if (!unitEl) return;
+    const update = () => {
+        const imp = unitEl.value === 'imperial';
+        document.getElementById('bmiWeightLabel').textContent = imp ? 'Weight (lb)' : 'Weight (kg)';
+        document.getElementById('bmiHeightLabel').textContent = imp ? 'Height (in)' : 'Height (cm)';
+        document.getElementById('bmiWeight').placeholder = imp ? '154' : '70';
+        document.getElementById('bmiHeight').placeholder = imp ? '67' : '170';
+        // Clear the old result, because it was worked out in the other unit
+        const box = document.getElementById('bmiResult');
+        box.innerHTML = '';
+        box.classList.remove('has-result');
+    };
+    unitEl.addEventListener('change', update);
+    update();
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initBMI);
+else initBMI(); 
 
 /* ============================================
    INCOME TAX CALCULATOR
