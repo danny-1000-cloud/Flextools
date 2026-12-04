@@ -41,7 +41,7 @@ const currencyData = {
     "KES": "Kenyan Shilling",
     "EGP": "Egyptian Pound",
     "MAD": "Moroccan Dirham",
-    "TZS": "Tanzanian Shilling",
+    "TZS": "Tanzanian Shilling", 
     "UGX": "Ugandan Shilling",
     "ETB": "Ethiopian Birr",
     "XOF": "West African CFA Franc",
